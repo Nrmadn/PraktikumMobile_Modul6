@@ -8,57 +8,34 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Demo ListView',
+      title: 'Demo GridView',
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Demo ListView'),
+          title: const Text('Demo GridView'),
           backgroundColor: Colors.amber,
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(8),
+        body: GridView(
+          padding: const EdgeInsets.all(10),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+          ),
+          scrollDirection: Axis.vertical,
+          physics: const NeverScrollableScrollPhysics(),
           children: [
-            listTile(
-              Colors.blueAccent.shade400,
-              Colors.greenAccent.shade400,
-              'Kehadiran',
-              'Presensi kehadiran kuliah',
-              'assets/icon/boy.png',
-            ),
-            listTile(
-              Colors.greenAccent.shade400,
-              Colors.blueAccent.shade400,
-              'Jadwal',
-              'Jadwal perkuliahan',
-              'assets/icon/timetable.png',
-            ),
-            listTile(
-              Colors.yellowAccent.shade400,
-              Colors.redAccent.shade400,
-              'Tugas',
-              'Tugas perkuliahan di luar kelas',
-              'assets/icon/homeschooling.png',
-            ),
-            listTile(
-              Colors.redAccent.shade400,
-              Colors.amberAccent.shade400,
-              'Pengumuman',
-              'Informasi terkait perkuliahan',
-              'assets/icon/clipboard.png',
-            ),
-            listTile(
-              Colors.purpleAccent.shade400,
-              Colors.tealAccent.shade400,
-              'Nilai',
-              'Nilai ujian dan tugas',
-              'assets/icon/marks.png',
-            ),
-            listTile(
-              Colors.tealAccent.shade400,
-              Colors.purpleAccent.shade400,
-              'Catatan',
-              'Pengingat kegiatan perkuliahan',
-              'assets/icon/pencil.png',
-            ),
+            tile(
+                Colors.blueAccent.shade400, 'assets/icon/boy.png', 'Kehadiran'),
+            tile(Colors.greenAccent.shade400, 'assets/icon/timetable.png',
+                'Jadwal Kuliah'),
+            tile(Colors.yellowAccent.shade400, 'assets/icon/homeschooling.png',
+                'Tugas'),
+            tile(Colors.redAccent.shade400, 'assets/icon/clipboard.png',
+                'Pengumuman'),
+            tile(
+                Colors.purpleAccent.shade400, 'assets/icon/marks.png', 'Nilai'),
+            tile(Colors.tealAccent.shade400, 'assets/icon/pencil.png',
+                'Catatan'),
           ],
         ),
       ),
@@ -66,36 +43,23 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// Method untuk membuat ListTile
-Container listTile(Color warna, Color warnaAvatar, String judul,
-    String subjudul, String gambar) {
-  return Container(
-    padding: const EdgeInsets.symmetric(vertical: 5),
-    child: ListTile(
-      tileColor: warna,
-      title: Text(
-        judul,
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+ClipRRect tile(Color warnaKotak, String gambar, String judul) {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: Container(
+      color: warnaKotak,
+      child: GridTile(
+        footer: SizedBox(
+          height: 45,
+          child: GridTileBar(
+            backgroundColor: Colors.black38,
+            title: Text(
+              judul,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
         ),
-      ),
-      subtitle: Text(
-        subjudul,
-        style: const TextStyle(fontSize: 16),
-      ),
-      leading: CircleAvatar(
-        radius: 30,
-        backgroundColor: warnaAvatar,
-        child: Image.asset(
-          gambar,
-          width: 35,
-          height: 35,
-        ),
-      ),
-      trailing: const Icon(
-        Icons.star,
-        color: Colors.orangeAccent,
+        child: Image.asset(gambar, scale: 4),
       ),
     ),
   );
